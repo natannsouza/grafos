@@ -18,14 +18,29 @@
  * - Formato da saida:
  */
 
-int main(void){
-    //variaveis
+int main(void)
+{
+    // variaveis
+    char labirinto[LINHAS][COLUNAS];
+    // entrada
+    for (int i = 0; i <= LINHAS; i++)
+    {
+        for (int j = 0; j <= COLUNAS; j++)
+        {
+            scanf(" ", &labirinto[LINHAS][COLUNAS]);
+        }
+    }
+    for (int i = 0; i <= LINHAS; i++)
+    {
+        for (int j = 0; j <= COLUNAS; j++)
+        {
+            printf("[%s]", labirinto[LINHAS][COLUNAS]);
+        }
+    }
 
-    //entrada
+    // processamento
 
-    //processamento
-
-    //saida
+    // saida
 
     return 0;
 }
