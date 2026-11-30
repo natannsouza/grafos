@@ -1,0 +1,29 @@
+# VS Code
+.vscode/
+
+# Executáveis
+labirinto
+main
+a.out
+*.exe
+*.out
+
+# Arquivos de compilação
+*.o
+*.obj
+*.a
+*.so
+
+# Diretórios de build
+build/
+bin/
+obj/
+
+# Arquivos temporários
+*.tmp
+*.log
+*.swp
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
