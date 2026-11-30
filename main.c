@@ -8,7 +8,7 @@
 
 /*
  * Trabalho de Estrutura de Dados - Labirinto com lama
- * Autor:
+ * Autor: Natan de Souza
  *
  * Decisoes e justificativas:
  * - Validacao do labirinto:
