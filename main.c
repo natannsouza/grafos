@@ -27,6 +27,7 @@ int main(void)
     {
         for (int j = 0; j <= COLUNAS; j++)
         {
+
             scanf(" ", &labirinto[LINHAS][COLUNAS]);
         }
     }
