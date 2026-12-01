@@ -105,6 +105,65 @@ int bfs(char labirinto[LINHAS][COLUNAS + 1], Posicao entrada,
     return 0;
 }
 
+int dijkstra(char labirinto[LINHAS][COLUNAS + 1], Posicao entrada,
+             Posicao saida, Posicao pai[LINHAS][COLUNAS], int *custo)
+{
+    int distancia[LINHAS][COLUNAS];
+    int definitivo[LINHAS][COLUNAS] = {0};
+
+    for (int i = 0; i < LINHAS; i++)
+        for (int j = 0; j < COLUNAS; j++)
+            distancia[i][j] = INT_MAX;
+
+    distancia[entrada.lin][entrada.col] = 0;
+
+    while (1)
+    {
+        Posicao atual = {-1, -1};
+        int menor = INT_MAX;
+
+        // Seleciona a menor distancia ainda nao definitiva.
+        for (int i = 0; i < LINHAS; i++)
+        {
+            for (int j = 0; j < COLUNAS; j++)
+            {
+                if (!definitivo[i][j] && distancia[i][j] < menor)
+                {
+                    menor = distancia[i][j];
+                    atual.lin = i;
+                    atual.col = j;
+                }
+            }
+        }
+
+        if (atual.lin == -1)
+            return 0;
+
+        definitivo[atual.lin][atual.col] = 1;
+        if (mesmaPosicao(atual, saida))
+        {
+            *custo = menor;
+            return 1;
+        }
+
+        // Relaxamento dos vizinhos.
+        for (int k = 0; k < 4; k++)
+        {
+            int lin = atual.lin + dl[k];
+            int col = atual.col + dc[k];
+
+            if (posicaoValida(labirinto, lin, col) && !definitivo[lin][col])
+            {
+                int novoCusto = menor + custoCasa(labirinto[lin][col]);
+                if (novoCusto < distancia[lin][col])
+                {
+                    distancia[lin][col] = novoCusto;
+                    pai[lin][col] = atual;
+                }
+            }
+        }
+    }
+}
 int posicaoValida(char labirinto[LINHAS][COLUNAS + 1], int lin, int col)
 {
     if (lin < 0 || lin >= LINHAS || col < 0 || col >= COLUNAS)
