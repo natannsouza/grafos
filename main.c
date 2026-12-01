@@ -50,6 +50,10 @@ int validarLabirinto(char labirinto[LINHAS][COLUNAS + 1])
     return 1;
 }
 
+int posicaoValida(char labirinto[LINHAS][COLUNAS +1 ], int lin, int col){
+
+}
+
 int main(void)
 {
     // Representacao do labirinto
