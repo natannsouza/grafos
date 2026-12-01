@@ -105,6 +105,11 @@ int bfs(char labirinto[LINHAS][COLUNAS + 1], Posicao entrada,
     return 0;
 }
 
+int mesmaPosicao(Posicao a, Posicao b)
+{
+    return a.lin == b.lin && a.col == b.col;
+}
+
 int custoCasa(char casa)
 {
     return casa == '~' ? 3 : 1;
