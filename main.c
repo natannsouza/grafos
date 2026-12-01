@@ -6,6 +6,11 @@
 #define LINHAS 25
 #define COLUNAS 71
 
+typedef struct
+{
+    int lin;
+    int col;
+} Posicao;
 /*
  * Trabalho de Estrutura de Dados - Labirinto com lama
  * Autor: Natan de Souza
@@ -66,6 +71,8 @@ int posicaoValida(char labirinto[LINHAS][COLUNAS + 1], int lin, int col)
 
 int main(void)
 {
+    Posicao entrada;
+    Posicao saida;
     // Representacao do labirinto
     char labirinto[LINHAS][COLUNAS + 1] = {
         "#######################################################################",
