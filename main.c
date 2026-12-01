@@ -20,7 +20,7 @@
 
 int validarLabirinto(char labirinto[LINHAS][COLUNAS + 1])
 {
-
+    int contE = 0, contS = 0;
     for (int i = 0; i < LINHAS; i++)
     {
         if (strlen(labirinto[i]) != COLUNAS)
@@ -33,7 +33,18 @@ int validarLabirinto(char labirinto[LINHAS][COLUNAS + 1])
             {
                 return 0;
             }
+            if (labirinto[i][j] == 'E')
+            {
+                contE++;
+            }
+            else if (labirinto[i][j] == 'S')
+            {
+                contS++;
+            }
         }
+    }
+    if(contE !=1 || contS !=1){
+        return 0;
     }
     return 1;
 }
