@@ -105,6 +105,11 @@ int bfs(char labirinto[LINHAS][COLUNAS + 1], Posicao entrada,
     return 0;
 }
 
+int custoCasa(char casa)
+{
+    return casa == '~' ? 3 : 1;
+}
+
 int dijkstra(char labirinto[LINHAS][COLUNAS + 1], Posicao entrada,
              Posicao saida, Posicao pai[LINHAS][COLUNAS], int *custo)
 {
