@@ -6,11 +6,6 @@
 #define LINHAS 25
 #define COLUNAS 71
 
-typedef struct
-{
-    int lin;
-    int col;
-} Posicao;
 /*
  * Trabalho de Estrutura de Dados - Labirinto com lama
  * Autor: Natan de Souza
@@ -23,21 +18,41 @@ typedef struct
  * - Formato da saida:
  */
 
+// Estruturas
+
+typedef struct
+{
+    int lin;
+    int col;
+} Posicao;
+
+// Funcoes auxiliares
+
 int validarLabirinto(char labirinto[LINHAS][COLUNAS + 1])
 {
     int contE = 0, contS = 0;
+
     for (int i = 0; i < LINHAS; i++)
     {
         if (strlen(labirinto[i]) != COLUNAS)
         {
+            printf("Erro na linha %d: possui %zu caracteres. Esperado: %d\n",
+                   i, strlen(labirinto[i]), COLUNAS);
+
             return 0;
         }
+
         for (int j = 0; j < COLUNAS; j++)
         {
-            if (labirinto[i][j] != '#' && labirinto[i][j] != '~' && labirinto[i][j] != 'E' && labirinto[i][j] != 'S' && labirinto[i][j] != ' ')
+            if (labirinto[i][j] != '#' &&
+                labirinto[i][j] != '~' &&
+                labirinto[i][j] != 'E' &&
+                labirinto[i][j] != 'S' &&
+                labirinto[i][j] != ' ')
             {
                 return 0;
             }
+
             if (labirinto[i][j] == 'E')
             {
                 contE++;
@@ -48,11 +63,46 @@ int validarLabirinto(char labirinto[LINHAS][COLUNAS + 1])
             }
         }
     }
+
     if (contE != 1 || contS != 1)
     {
         return 0;
     }
+
     return 1;
+}
+
+int bfs(char labirinto[LINHAS][COLUNAS + 1], Posicao entrada,
+        Posicao saida, Posicao pai[LINHAS][COLUNAS])
+{
+    int visitado[LINHAS][COLUNAS] = {0};
+    Posicao fila[TOTAL];
+    int inicio = 0, fim = 0;
+
+    fila[fim++] = entrada;
+    visitado[entrada.lin][entrada.col] = 1;
+
+    while (inicio < fim)
+    {
+        Posicao atual = fila[inicio++];
+        if (mesmaPosicao(atual, saida))
+            return 1;
+
+        for (int k = 0; k < 4; k++)
+        {
+            int lin = atual.lin + dl[k];
+            int col = atual.col + dc[k];
+
+            if (posicaoValida(labirinto, lin, col) && !visitado[lin][col])
+            {
+                visitado[lin][col] = 1;
+                pai[lin][col] = atual;
+                Posicao vizinho = {lin, col};
+                fila[fim++] = vizinho;
+            }
+        }
+    }
+    return 0;
 }
 
 int posicaoValida(char labirinto[LINHAS][COLUNAS + 1], int lin, int col)
@@ -66,13 +116,14 @@ int posicaoValida(char labirinto[LINHAS][COLUNAS + 1], int lin, int col)
     {
         return 0;
     }
+
     return 1;
 }
 
+// Funcao principal
+
 int main(void)
 {
-    Posicao entrada;
-    Posicao saida;
     // Representacao do labirinto
     char labirinto[LINHAS][COLUNAS + 1] = {
         "#######################################################################",
@@ -100,24 +151,50 @@ int main(void)
         "# # ###   ####### ###~##### # # ###### ## # ############# # ### # #####",
         "#      ~#           #    ~  #   ~    ~   ~   ~~           #   #  ~   S#",
         "#######################################################################"};
+    // Declaracao das variaveis
+    Posicao entrada;
+    Posicao saida;
 
-    // Validacao
+    // Deslocamentos: cima, direita, baixo e esquerda
+    // int dl[4] = {-1, 0, 1, 0};
+    // int dc[4] = {0, 1, 0, -1};
+
+    // Validacao do labirinto
     if (validarLabirinto(labirinto) == 0)
     {
-        printf("Erro! labirinto invalido!");
+        printf("Erro! Labirinto invalido!\n");
         return 1;
     }
 
-    printf("validacao realizada com sucesso!\n");
+    printf("Validacao realizada com sucesso!\n");
 
-    int dl[4] = {-1, 0, 1, 0};
-    int dc[4] = {0, 1, 0, -1};
+    // Localizacao da entrada e saida
+    for (int i = 0; i < LINHAS; i++)
+    {
+        for (int j = 0; j < COLUNAS; j++)
+        {
+            if (labirinto[i][j] == 'E')
+            {
+                entrada.lin = i;
+                entrada.col = j;
+            }
+            else if (labirinto[i][j] == 'S')
+            {
+                saida.lin = i;
+                saida.col = j;
+            }
+        }
+    }
+    printf("Entrada: [%i][%i]\n", entrada.lin, entrada.col);
+    printf("Saida: [%i][%i]\n", saida.lin, saida.col);
 
-    // Representacao do grafo
+    // Busca em largura (BFS)
 
-    // Processamento
+    // Algoritmo de Dijkstra
 
-    // Saida
+    // Reconstrucao dos caminhos
+
+    // Exibicao dos resultados
     for (int i = 0; i < LINHAS; i++)
     {
         for (int j = 0; j < COLUNAS; j++)
