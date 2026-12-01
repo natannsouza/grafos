@@ -83,13 +83,11 @@ int main(void)
     // Validacao
     if (validarLabirinto(labirinto) == 0)
     {
-        printf("Erro! o programa não possui nenhuma entrada ou saida");
+        printf("Erro! labirinto invalido!");
         return 1;
     }
-    else if (validarLabirinto(labirinto == 1))
-    {
-        printf("Validação feita com sucesso, sem erros!");
-    }
+
+    printf("validacao realizada com sucesso!\n");
 
     // Representacao do grafo
 
