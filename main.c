@@ -50,8 +50,18 @@ int validarLabirinto(char labirinto[LINHAS][COLUNAS + 1])
     return 1;
 }
 
-int posicaoValida(char labirinto[LINHAS][COLUNAS +1 ], int lin, int col){
+int posicaoValida(char labirinto[LINHAS][COLUNAS + 1], int lin, int col)
+{
+    if (lin < 0 || lin >= LINHAS || col < 0 || col >= COLUNAS)
+    {
+        return 0;
+    }
 
+    if (labirinto[lin][col] == '#')
+    {
+        return 0;
+    }
+    return 1;
 }
 
 int main(void)
