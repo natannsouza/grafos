@@ -89,6 +89,9 @@ int main(void)
 
     printf("validacao realizada com sucesso!\n");
 
+    int dl[4] = {-1, 0, 1, 0};
+    int dc[4] = {0, 1, 0, -1};
+
     // Representacao do grafo
 
     // Processamento
