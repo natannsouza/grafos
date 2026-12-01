@@ -43,7 +43,8 @@ int validarLabirinto(char labirinto[LINHAS][COLUNAS + 1])
             }
         }
     }
-    if(contE !=1 || contS !=1){
+    if (contE != 1 || contS != 1)
+    {
         return 0;
     }
     return 1;
@@ -80,7 +81,15 @@ int main(void)
         "#######################################################################"};
 
     // Validacao
-    validarLabirinto(labirinto);
+    if (validarLabirinto(labirinto) == 0)
+    {
+        printf("Erro! o programa não possui nenhuma entrada ou saida");
+        return 1;
+    }
+    else if (validarLabirinto(labirinto == 1))
+    {
+        printf("Validação feita com sucesso, sem erros!");
+    }
 
     // Representacao do grafo
 
